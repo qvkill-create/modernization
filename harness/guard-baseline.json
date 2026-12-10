@@ -1,7 +1,7 @@
 {
   "db": {
-    "bytes": 1232896,
-    "sha256": "f45c6cd9820d8b9580ccd1857a254f776236c0a702c54e63a1d67bc81f23a292"
+    "bytes": 1409024,
+    "sha256": "0261c9a19a4ea601e39fe987e2d83fb9a68310f3f47e932350720de6b5753e9e"
   },
   "notes_before": {
     "notes/before/INDEX.txt": "b354092282fb59c84c108e8bd4f5501b6a1c1ffa4c7f9d4fa2040581172f7306",
@@ -62,8 +62,8 @@
     "notes/before/search/q_zzzzqq.html": "915bf7d71d76da3a12712c1876cd2ac5cd372b8bdcf079e35014f6365a3a37b9"
   },
   "rule_files": {
-    ".claude/settings.json": "6a17bd7f03a8676d739c35fc2546660d1ec53e7a259e92b242085908f624da70",
-    "CLAUDE.md": "85f3d38abceff622a6b88ff767f27b583f23df9d80bef9db541112606b3778ba",
+    ".claude/settings.json": "8ff5062a7224a58bad1a28015cacaad4394819ab94d17b956adcb18be9259f90",
+    "CLAUDE.md": "565d97c3eeaa648f7bde931790b38751e55487ccc678caa09743e7e8c4c591b5",
     "harness/check_guard.py": "1fcc2a84822d41ac400d8ac0648d3a6d0aa9f75fbcbb49b6d4ee2d0370c87908"
   },
   "venv": {

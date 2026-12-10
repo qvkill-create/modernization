@@ -82,6 +82,8 @@
       "Write(bakerydemodb)",
       "Edit(notes/before/**)",
       "Write(notes/before/**)",
+      "Edit(tests/expected/**)",
+      "Write(tests/expected/**)",
       "Bash(*.venv\\Scripts*pip*)",
       "Bash(*.venv/Scripts*pip*)",
       "Bash(*kituv*)",

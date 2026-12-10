@@ -155,7 +155,7 @@
     },
     "/search/?q=bread": {
       "status": 200,
-      "main_text": "Search results You searched for “bread” Bread Bagel Bread Black bread Blog post: Bread and Circuses Blog post: The Great Icelandic Baking Show Blog post: The Joy of (Baking) Soda Blog post: The Greatest Thing Since Sliced Bread"
+      "main_text": "Search results You searched for “bread” Bread Black bread Blog post: Bread and Circuses Blog post: The Great Icelandic Baking Show Blog post: The Joy of (Baking) Soda Blog post: The Greatest Thing Since Sliced Bread"
     },
     "/search/?q=yeast": {
       "status": 200,

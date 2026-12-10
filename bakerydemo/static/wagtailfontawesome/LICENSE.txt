@@ -1,0 +1,3 @@
+이 폴더는 wagtailfontawesome 1.1.4(MIT, https://github.com/alexgleason/wagtailfontawesome)의 정적 파일을 그대로 옮긴 것이다.
+Font Awesome 4.7.0 by Dave Gandy — 글꼴: SIL OFL 1.1, CSS: MIT (http://fontawesome.io/license).
+옮긴 까닭: wagtailfontawesome 최신판(1.2.1)도 wagtail.core · pkg_resources를 써서 Wagtail 8.1에서 불러올 수 없다(notes/decisions.md).

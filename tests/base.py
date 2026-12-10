@@ -48,6 +48,29 @@ def expected(name: str):
         return json.load(f)
 
 
+# 예전 판 데이터 형식 → 새 판 형식. Wagtail 자체 migration이 실제 DB에 하는 것과 같은 변환이다.
+# (wagtailcore 0086: permission_type 문자열 → auth.Permission 외래키)
+_PERMISSION_CODENAME = {
+    "add": "add_page", "edit": "change_page", "publish": "publish_page",
+    "lock": "lock_page", "unlock": "unlock_page", "bulk_delete": "bulk_delete_page",
+}
+
+
+def _upgrade_fields(label, model, fields):
+    if label == "wagtailcore.grouppagepermission" and "permission_type" in fields \
+            and "permission" in {f.name for f in model._meta.get_fields()}:
+        code = _PERMISSION_CODENAME[fields.pop("permission_type")]
+        fields["permission"] = [code, "wagtailcore", "page"]
+        LOAD_REPORT["dropped_fields"].add(f"{label}.permission_type→permission")
+    # wagtailcore 0054 이후 Page.locale 필수 — 원본 데이터에는 없으니 기본 언어로 채운다
+    if label == "wagtailcore.page" and "locale" not in fields \
+            and "locale" in {f.name for f in model._meta.get_fields()}:
+        Locale = apps.get_model("wagtailcore", "Locale")
+        fields["locale"] = Locale.get_default().pk if hasattr(Locale, "get_default") \
+            else Locale.objects.first().pk
+    return fields
+
+
 def _compatible_fixture_path() -> str:
     data = json.loads(FIXTURE.read_text(encoding="utf-8"))
     keep = []
@@ -66,8 +89,9 @@ def _compatible_fixture_path() -> str:
             names.add(f.name)
             if getattr(f, "attname", None):
                 names.add(f.attname)
+        src = _upgrade_fields(label, model, dict(obj["fields"]))
         fields = {}
-        for k, v in obj["fields"].items():
+        for k, v in src.items():
             if k in names:
                 fields[k] = v
             else:

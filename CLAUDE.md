@@ -11,7 +11,7 @@
 | 하는 일 | 명령 |
 |---|---|
 | 원본 앱 Python | `.\.venv\Scripts\python.exe` (Python 3.10 · Wagtail 2.16.3 — **수정 금지**) |
-| 올릴 앱 Python | `.\.venv312\Scripts\python.exe` (4부에서 만든다. 만들기 전까지 이 줄은 비어 있다) |
+| 올릴 앱 Python | `.\.venv312\Scripts\python.exe` (Python 3.12.16 · Wagtail 8.1.1 · Django 6.1.4 — `requirements/base.txt`) |
 | 서버 | `<앱 Python> manage.py runserver 8040` — 켜는 것은 사람이 한다 |
 | 테스트 | `<앱 Python> manage.py test` |
 | 점검 | `<앱 Python> manage.py check` · `makemigrations --check --dry-run` |
