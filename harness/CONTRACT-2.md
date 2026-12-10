@@ -31,12 +31,12 @@
 
 「함께 영향받는 화면」 = 바꿀 코드를 함께 쓰는 다른 화면이다(예: 문제 1에서는 상품 상세의 별점 · 홈의 종류 메뉴).
 
-- 원인:
-- 추천 방법과 이유:
-- 바꿀 파일(이 파일만 수정 스킬이 고친다 — 경로만):
-- 건드리지 않을 파일:
-- 함께 영향받는 화면:
-- 영향 요약(한 문장 — 기능마다의 근거는 아래 「영향 범위」 표):
+- 원인: 회원가 계산이 세 곳에 따로 있다. 장바구니(`catalog/shop_views.py:70`)는 `0.9`를 직접 적고 10원 단위로 **반올림**해 3,915원 → 3,920원이 되고, 주문(`catalog/shop_views.py:92`)도 `0.9`를 직접 적어(버림, 3,910원) 설정을 읽지 않는다. 배너(`templates/partials/header_extra.html:11`)도 「10%」를 직접 적었다. 목록 · 상세만 설정(`MEMBER_DISCOUNT_RATES`)을 읽는다.
+- 추천 방법과 이유: 이미 규칙대로 계산하는 `member_price`(10원 미만 버림, 설정 읽음)를 유일한 계산으로 삼고 할인율을 돌려주는 `discount_rate(tier)`를 같은 파일에 둔다. 상세 · 장바구니 · 주문이 `member_price`를 쓰고 배너는 컨텍스트의 할인율을 쓴다. 할인율 0(일반 등급)이면 정가를 그대로 돌려준다. 파일 4개로 가장 적고 화면 값은 규칙 그대로다.
+- 바꿀 파일(이 파일만 수정 스킬이 고친다 — 경로만): catalog/templatetags/member.py · catalog/shop_views.py · catalog/context_processors.py · templates/partials/header_extra.html
+- 건드리지 않을 파일: bakery/settings.py(할인율 값은 운영팀 — 제약 3) · catalog/views.py · catalog/models.py · templates/catalog/ · reservations/ · docs/ · harness/ · catalog/tests/ · seed
+- 함께 영향받는 화면: 상품 목록의 회원가 칸(`member_price` 필터를 같이 씀) · 모든 화면 머리글의 배너(`header_extra.html` 공용)
+- 영향 요약(한 문장 — 기능마다의 근거는 아래 「영향 범위」 표): 파일 4개를 바꾸면 상품 목록 · 상세 · 장바구니 · 주문 완료의 골드 회원가와 헤더 배너의 할인율 문구가 영향을 받는다.
 - 자세한 분석: `notes/analysis-2.md`
 
 ## 지킬 기능 (회귀 테스트: 고치기 전후 모두 통과)
