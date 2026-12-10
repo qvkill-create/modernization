@@ -1,0 +1,253 @@
+{
+  "_source": "notes/before/api/*.json — 2022 원본 서버(2.16.3) 응답, 2026-12-10 저장",
+  "pages_total_count": 30,
+  "pages_page1": [
+    [
+      60,
+      "base.HomePage",
+      "home",
+      "Welcome to the Wagtail Bakery!"
+    ],
+    [
+      3,
+      "breads.BreadsIndexPage",
+      "breads",
+      "Breads"
+    ],
+    [
+      34,
+      "breads.BreadPage",
+      "anadama-bread",
+      "Anadama"
+    ],
+    [
+      35,
+      "breads.BreadPage",
+      "anpan",
+      "Anpan"
+    ],
+    [
+      36,
+      "breads.BreadPage",
+      "appam-hoppers",
+      "Appam"
+    ],
+    [
+      37,
+      "breads.BreadPage",
+      "arepa",
+      "Arepa"
+    ],
+    [
+      39,
+      "breads.BreadPage",
+      "bagel",
+      "Bagel"
+    ],
+    [
+      40,
+      "breads.BreadPage",
+      "baguette-french-stick-french-bread",
+      "Baguette"
+    ],
+    [
+      42,
+      "breads.BreadPage",
+      "bammy",
+      "Bammy"
+    ],
+    [
+      49,
+      "breads.BreadPage",
+      "bazin",
+      "Bazin"
+    ],
+    [
+      53,
+      "breads.BreadPage",
+      "bhakri",
+      "Bhakri"
+    ],
+    [
+      57,
+      "breads.BreadPage",
+      "black-bread",
+      "Black bread"
+    ],
+    [
+      59,
+      "breads.BreadPage",
+      "bolani",
+      "Bolani"
+    ],
+    [
+      63,
+      "locations.LocationsIndexPage",
+      "locations",
+      "Locations"
+    ],
+    [
+      64,
+      "locations.LocationPage",
+      "new-york",
+      "Hof"
+    ],
+    [
+      65,
+      "locations.LocationPage",
+      "reykjavik",
+      "Reykjavik"
+    ],
+    [
+      66,
+      "locations.LocationPage",
+      "london",
+      "Vik"
+    ],
+    [
+      67,
+      "locations.LocationPage",
+      "wellington",
+      "Selfoss"
+    ],
+    [
+      78,
+      "locations.LocationPage",
+      "hofn",
+      "Höfn"
+    ],
+    [
+      79,
+      "locations.LocationPage",
+      "akranes",
+      "Akranes"
+    ]
+  ],
+  "pages_page2": [
+    [
+      61,
+      "blog.BlogIndexPage",
+      "blog",
+      "Blog"
+    ],
+    [
+      62,
+      "blog.BlogPage",
+      "wild-yeast",
+      "Tracking Wild Yeast"
+    ],
+    [
+      68,
+      "blog.BlogPage",
+      "bread-circuses",
+      "Bread and Circuses"
+    ],
+    [
+      72,
+      "blog.BlogPage",
+      "icelandic-baking",
+      "The Great Icelandic Baking Show"
+    ],
+    [
+      73,
+      "blog.BlogPage",
+      "joy-baking-soda",
+      "The Joy of (Baking) Soda"
+    ],
+    [
+      74,
+      "blog.BlogPage",
+      "sliced-bread",
+      "The Greatest Thing Since Sliced Bread"
+    ],
+    [
+      77,
+      "blog.BlogPage",
+      "desserts-benefits",
+      "Desserts with Benefits"
+    ],
+    [
+      70,
+      "base.GalleryPage",
+      "gallery",
+      "Gallery"
+    ],
+    [
+      69,
+      "base.FormPage",
+      "contact-us",
+      "Contact Us"
+    ],
+    [
+      76,
+      "base.StandardPage",
+      "about",
+      "About"
+    ]
+  ],
+  "pages_item_keys": [
+    "id",
+    "meta",
+    "title"
+  ],
+  "pages_item_meta_keys": [
+    "detail_url",
+    "first_published_at",
+    "html_url",
+    "locale",
+    "slug",
+    "type"
+  ],
+  "pages_first_item": {
+    "id": 60,
+    "meta": {
+      "type": "base.HomePage",
+      "detail_url": "http://127.0.0.1:8000/api/v2/pages/60/",
+      "html_url": "http://127.0.0.1:8000/",
+      "slug": "home",
+      "first_published_at": "2019-02-10T16:24:31.388000Z",
+      "locale": "en"
+    },
+    "title": "Welcome to the Wagtail Bakery!"
+  },
+  "images_total_count": 37,
+  "images_page1_ids": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    14,
+    15,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34
+  ],
+  "images_first_item": {
+    "id": 8,
+    "meta": {
+      "type": "wagtailimages.Image",
+      "detail_url": "http://127.0.0.1:8000/api/v2/images/8/",
+      "tags": [],
+      "download_url": "/media/original_images/roberta_johnson.jpeg"
+    },
+    "title": "Roberta Johnson"
+  },
+  "documents_total_count": 0,
+  "limit_over_max": {
+    "status": 400,
+    "body": {
+      "message": "limit cannot be higher than 20"
+    }
+  }
+}

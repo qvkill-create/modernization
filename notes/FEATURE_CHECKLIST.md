@@ -237,3 +237,21 @@ Image ← 대부분 페이지의 대표 이미지(선택)
 - `notes\keep.md` ← 이 문서의 ✅ 항목을 「유저가 하는 일 → 보이는 결과」 한 줄씩으로 옮김
 - 3부 `CLAUDE.md` ← 0.1 ID 규칙, 4장 커버리지 기준
 - 4부 ← 3장 데이터 흐름, 1장 "관련 소스"로 기능–코드–테스트 매핑표 작성
+
+---
+
+## 9. 정정 · 확정 (2026-12-10, 기능 테스트를 만들며 확인)
+
+위 표의 해당 줄보다 이 절이 우선한다. 근거는 원본 응답(`notes/before/`)과 원본 데이터 파일, 테스트 실행 결과.
+
+| ID | 바뀐 내용 |
+|---|---|
+| F-MENU-002 | 상단 메뉴는 **6개**: Breads · Locations · Blog · Gallery · Contact Us · About (앞의 「4개」는 잘못 셈) |
+| F-MENU-005 | 원본 서버는 개발 설정(`DEBUG=True`)이라 디버그 404 화면을 낸다. 테스트는 상태 코드 404만 비교 |
+| F-BLOG-004 | 안내 문구 확정: `There are no blog posts tagged with "nope"` (302 → `/blog/`에서 표시) ✅ |
+| F-SEARCH-005 | 확정 ✅ — `q=Iceland` → Location 6곳(Hof · Reykjavik · Vik · Selfoss · Höfn · Akranes) + 블로그 1건 |
+| F-API-002 · B-3 | `127.0.0.1:8000`의 출처는 `BASE_URL`이 아니라 **DB의 Site 레코드**(hostname `127.0.0.1`, port 8000) |
+| F-API-004 | 확정 ✅ — documents `total_count` 0 |
+| F-API-005 · B-6 | 확정 ✅ — `limit=50` → 400 `{"message": "limit cannot be higher than 20"}` |
+| F-CONTACT-004 | 확정 ✅ — 메일 받는 곳 `us@example.com`, 제목 `Contact message from Wagtail Demo site` |
+| **B-7 (새로 발견)** | **화요일 · 목요일에는 매장이 영업시간이어도 항상 closed.** DB 요일 코드는 `TUES` · `THUR`(`locations/choices.py`), 코드는 `strftime('%a').upper()` = `TUE` · `THU`로 비교(`locations/models.py` is_open). 원본 동작으로 고정(T-LOC-004-REG-001 · 002) |

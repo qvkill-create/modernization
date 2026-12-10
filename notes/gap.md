@@ -80,3 +80,8 @@
 - 근거가 빈 줄: 없음. 단, `[추정]`이 붙은 G-23 · G-25 · G-27 · G-35, `⚠️`이 붙은 G-08 · G-27은 **새 가상환경에 8.1을 실제로 깔고 `manage.py check`를 돌려 확인**해야 확정된다.
 - 체크리스트의 기능 ID가 빠짐없이 걸려 있는지: MENU(G-33,35) · BLOG(G-20,21,26,32) · BREAD(G-21) · LOC(G-21,38) · SEARCH(G-08,24,25,32) · CONTACT(G-31) · API(G-30,29) · DATA(G-23,21) — 모두 한 번 이상.
 - 실제로 설치해 보기 전에 정할 것: G-06(모델어드민 메뉴를 살릴지), G-33(JS 교체를 이번 범위에 넣을지), G-37(production 요구 파일 포함 여부), B-1(태그 순서 고정).
+
+## 5. 정정 (2026-12-10)
+
+- G-30 · F-API-002: API 주소 필드의 `127.0.0.1:8000`은 `settings/dev.py`의 `BASE_URL`이 아니라 **DB Site 레코드**에서 온다. 올린 뒤 Site 레코드가 그대로면 값도 그대로여야 한다.
+- 원본 데이터 파일(`base/fixtures/bakerydemo.json`)에 `wagtailsearch.query` · `querydailyhits`가 들어 있다. Wagtail 8.1에서는 `Query`가 `search_promotions`로 옮겨져 **이 파일을 그대로 `loaddata`하면 실패할 수 있다**(G-08과 같은 뿌리). 테스트는 이 모델을 건너뛰는 로더로 우회했다(`tests/base.py`). `load_initial_data` 명령 자체를 쓸지는 올리기 단계에서 판단.
