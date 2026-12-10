@@ -34,12 +34,12 @@
 
 「함께 영향받는 화면」 = 바꿀 코드를 함께 쓰는 다른 화면이다(예: 문제 1에서는 상품 상세의 별점 · 홈의 종류 메뉴).
 
-- 원인:
-- 추천 방법과 이유:
-- 바꿀 파일(이 파일만 수정 스킬이 고친다 — 경로만):
-- 건드리지 않을 파일:
-- 함께 영향받는 화면:
-- 영향 요약(한 문장 — 기능마다의 근거는 아래 「영향 범위」 표):
+- 원인: 한 함수 `reservation_new`에 판단이 모여 있고 두 곳이 서로 다른 이유로 틀렸다. ① 휴무 요일: `reservations/views.py:51`이 `strftime("%w")`(일=0, 월=1)로 요일 번호를 구하는데 설정의 `closed_weekday`는 0=월이라 하루 어긋난다(월요일은 휴무로 안 걸리고 일요일이 휴무로 걸린다). ② 하루 한도: `reservations/views.py:66`이 `pickup_at=pickup_at`(같은 시각)으로 합계를 구해 시각이 다르면 세지 않는다. 두 증상은 한 원인이 아니다.
+- 추천 방법과 이유: 같은 함수 안에서 ① `pickup_date.weekday()`(월=0)로 비교하고 ② 합계 조건을 `pickup_at`이 서울 시각 그날 하루(0시 이상, 다음 날 0시 미만)인 예약으로 바꾼다. 저장은 UTC라 UTC 날짜로 자르면 08:00 예약이 전날로 세어지므로 서울 시각 범위를 쓴다(주의점). 두 줄 고침이고 파일 하나, 안내 문구 · 우선순위 · 숫자는 그대로다.
+- 바꿀 파일(이 파일만 수정 스킬이 고친다 — 경로만): reservations/views.py
+- 건드리지 않을 파일: reservations/models.py · reservations/status.py · reservations/seeding.py · reservations/urls.py · templates/reservations/ · bakery/settings.py · catalog/ 전체 · docs/ · harness/ · reservations/tests/
+- 함께 영향받는 화면: 없음 — `reservation_new`는 예약 화면 하나만 처리한다(`reservations/urls.py`). 「예약 현황」 표는 `status.py`가 따로 계산하므로 바뀌지 않는다
+- 영향 요약(한 문장 — 기능마다의 근거는 아래 「영향 범위」 표): 파일 1개를 바꾸면 픽업 예약 화면의 휴무 요일 판단과 하루 한도 판단이 바뀌고, 같은 함수 안의 다른 규칙(RP2~RP5 · 안내 우선순위 · 저장과 알림)이 영향을 받는다.
 - 자세한 분석: `notes/analysis-3.md`
 
 ## 지킬 기능 (회귀 테스트: 고치기 전후 모두 통과)
